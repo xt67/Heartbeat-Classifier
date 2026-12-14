@@ -1,82 +1,19 @@
-# Heartbeat Classifier
+<h1 align="center">Heartbeat Classifier</h1>
+<p align="center"><a href="https://heartbeat-classifier-web.vercel.app"><b>Explore ECG waveforms ↗</b></a></p>
 
-A deep learning project that uses a **1D Convolutional Neural Network (CNN)** to classify ECG heartbeats into different categories using the MIT-BIH Arrhythmia Database.
+Compare four types of heartbeats in the [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/). The Python project trains a 1D convolutional network and compares standard training with class weighting.
 
-The project explores automated heartbeat classification, with particular attention to identifying abnormal heartbeat patterns and addressing class imbalance.
+**Classes** · Normal · Supraventricular · Ventricular · Fusion
 
-## Features
+Look at recall for each class to see which beats the model misses. The browser visualizer is for education only.
 
-- ECG signal processing using the WFDB library.
-- Automatic heartbeat segmentation and preprocessing.
-- Four-class heartbeat classification: Normal, Supraventricular, Ventricular and Fusion.
-- 1D CNN implemented using PyTorch.
-- Comparison of baseline and class-weighted training.
-- Evaluation using precision, recall, F1-score and confusion matrices.
-- Interactive browser-based ECG signal visualiser.
+### Run locally
 
-## Tech Stack
-
-- Python
-- PyTorch
-- NumPy
-- WFDB
-- HTML, CSS and JavaScript
-
-## Dataset
-
-This project uses the [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/), available through PhysioNet.
-
-The dataset contains annotated ECG recordings used for extracting and classifying individual heartbeats.
-
-## Getting Started
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/xt67/Heartbeat-Classifier.git
-cd Heartbeat-Classifier
-```
-
-**2. Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**3. Download and preprocess the dataset**
-
-```bash
+```sh
+python -m pip install -r requirements.txt
 python -m heartbeat_classifier.data --download
-```
-
-**4. Train the models**
-
-```bash
 python -m heartbeat_classifier.train --epochs 20
 ```
 
-**5. Run tests**
 
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Project Structure
-
-```text
-Heartbeat-Classifier/
-├── heartbeat_classifier/  # Data processing and model training
-├── tests/                 # Unit tests
-├── web/                   # Interactive ECG visualiser
-├── RESULTS.md             # Implementation and experiment status
-├── requirements.txt
-└── README.md
-```
-
-## Disclaimer
-
-This project is intended for educational and research purposes only. It is not a medical diagnostic tool and must not be used for clinical decisions.
-
----
-
-Developed by [xt67](https://github.com/xt67).
+[Detailed setup and technical notes](https://github.com/xt67/Heartbeat-Classifier/blob/0e54136a1c66eb73dad38cdce7d92ce29afdd8cc/README.md)
